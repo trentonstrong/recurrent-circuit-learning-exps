@@ -1,8 +1,10 @@
 # R005 — Stochastic exploration within same-function fibers
 
-Status: specified for implementation, 2026-09-12. The experiment runner and GPU
-intervention have not been implemented or executed by this handoff. The fixed
-v1 protocol is the [handoff](HANDOFF.md) and
+Status: implementation started, 2026-09-13. The compiled neutral-move operator,
+independent NumPy reference, verified R002 checkpoint adapter, canonical gate
+layout, and reused-gradient SGD step have focused unit coverage. The formal
+preflight runner, cohort, and GPU benchmark have not run. The fixed v1 protocol
+is the [handoff](HANDOFF.md) and
 [configuration](../../configs/experiments/r005_stochastic_neutral_exploration_v1.json).
 
 R003 established that the representative of a categorical gate mixture can

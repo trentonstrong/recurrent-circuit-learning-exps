@@ -1,6 +1,6 @@
 # Research state
 
-Updated: 2026-09-12. The formal R002 sweep and follow-up reviews are complete.
+Updated: 2026-09-13. The formal R002 sweep and follow-up reviews are complete.
 The fixed R003 same-function diagnostic has also completed all 96 checkpoint
 cases, 288 mixture arms, and 576 independent one-step probes. It establishes
 representative-dependent local SGD response at these checkpoints and shows that
@@ -11,8 +11,9 @@ update 2,000 and the fixed structural/runtime analysis. The published release
 and independent review establish more exact solutions, a substantial relaxed-
 to-hard gap, and larger extracted circuits, but the corrected paired endpoint
 comparisons do not support a categorical-versus-truth winner. R005 has a fixed
-stochastic neutral-exploration specification, configuration, and implementation
-handoff; its operator, formal diagnostic, and GPU benchmark have not run.
+stochastic neutral-exploration specification, a compiled operator with an
+independent NumPy reference, and a tested R002 checkpoint adapter/reused-gradient
+step. The formal preflight, diagnostic cohort, and GPU benchmark have not run.
 R006 now specifies a continuation of all 64 R004 parents from update 2,000 to
 10,000, with frozen hardening curves at five checkpoints. Its implementation,
 preflight, training, and probes have not run.
@@ -44,7 +45,7 @@ eventually periodic. Length and storage-size generalization need separate tests.
 | [R002](../experiments/R002/SPEC.md) | Paired gate-coordinate and weight-decay comparison | Sweep and bounded runtime profile completed; no supported coordinate or decay advantage |
 | [R003](../experiments/R003/SPEC.md) | Same-function mixture interventions | Formal 96-case diagnostic completed; representative-dependent response observed |
 | [R004](../experiments/R004/SPEC.md) | Continue all R002 runs from 500 to 2,000 updates | Released and independently reviewed; 64/64 accounted for, 16/64 exact at 2,000 |
-| [R005](../experiments/R005/SPEC.md) | Stochastic neutral exchanges and GPU update cost | Handoff and v1 protocol specified; implementation pending |
+| [R005](../experiments/R005/SPEC.md) | Stochastic neutral exchanges and GPU update cost | Operator and checkpoint/step adapter unit-tested; formal preflight runner pending |
 | [R006](../experiments/R006/SPEC.md) | Continue R004 to 10,000 updates and measure frozen hardening curves | Handoff, source pins, and v1 config specified; implementation pending |
 
 The [R003 formal result](../results/R003_formal_attempt02/summary.md) implements

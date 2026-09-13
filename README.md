@@ -6,7 +6,7 @@ parameterization affect learning, neutral movement, discretization, and the
 structures that emerge during optimization. Increment and other small generators
 are stepping stones toward harder cases such as pi.
 
-**Status, 2026-09-12:** R000/R001 parity and the recurrent positive control,
+**Status, 2026-09-13:** R000/R001 parity and the recurrent positive control,
 the formal R002 paired sweep and reviews, and the fixed R003 same-function
 mechanism diagnostic are complete. R003 finds representative-dependent local
 SGD and visible-output response at fixed effective truth tables; it is not a
@@ -14,9 +14,10 @@ training-improvement result. R004's released continuation is independently
 reviewed: exact primary-probe solutions increase from 4/64 to 16/64, while
 extracted circuits generally grow and many fitted relaxations fail hardening.
 R004's implementation and result records are now committed. R005's stochastic
-neutral-exploration experiment and R006's continuation to 10,000 updates with
-frozen hardening probes are specified for implementation; neither new
-experiment has run.
+neutral-move operator and verified checkpoint/SGD-step adapter are implemented
+and unit-tested, while its formal preflight runner remains pending. R006's
+continuation to 10,000 updates with frozen hardening probes is specified for
+implementation. Neither new experiment has run.
 
 ## Start here
 
