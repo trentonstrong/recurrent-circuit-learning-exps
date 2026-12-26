@@ -13,7 +13,9 @@ to-hard gap, and larger extracted circuits, but the corrected paired endpoint
 comparisons do not support a categorical-versus-truth winner. R005 has a fixed
 stochastic neutral-exploration specification, a compiled operator with an
 independent NumPy reference, and a tested R002 checkpoint adapter/reused-gradient
-step. The formal preflight, diagnostic cohort, and GPU benchmark have not run.
+step. The complete focused GPU preflight and 96-checkpoint diagnostic passed;
+the fixed primary contrasts do not support greater matched directional spread
+from weighting. The GPU cost benchmark has not run.
 R006 now specifies a continuation of all 64 R004 parents from update 2,000 to
 10,000, with frozen hardening curves at five checkpoints. Its implementation,
 preflight, training, and probes have not run.
@@ -45,7 +47,7 @@ eventually periodic. Length and storage-size generalization need separate tests.
 | [R002](../experiments/R002/SPEC.md) | Paired gate-coordinate and weight-decay comparison | Sweep and bounded runtime profile completed; no supported coordinate or decay advantage |
 | [R003](../experiments/R003/SPEC.md) | Same-function mixture interventions | Formal 96-case diagnostic completed; representative-dependent response observed |
 | [R004](../experiments/R004/SPEC.md) | Continue all R002 runs from 500 to 2,000 updates | Released and independently reviewed; 64/64 accounted for, 16/64 exact at 2,000 |
-| [R005](../experiments/R005/SPEC.md) | Stochastic neutral exchanges and GPU update cost | Operator and checkpoint/step adapter unit-tested; formal preflight runner pending |
+| [R005](../experiments/R005/SPEC.md) | Stochastic neutral exchanges and GPU update cost | Formal diagnostic completed; cost benchmark pending |
 | [R006](../experiments/R006/SPEC.md) | Continue R004 to 10,000 updates and measure frozen hardening curves | Handoff, source pins, and v1 config specified; implementation pending |
 
 The [R003 formal result](../results/R003_formal_attempt02/summary.md) implements
@@ -153,11 +155,26 @@ weighted gamma = 0.75 are initial fixed choices, not tuned optima.
 R005's primary comparison measures directional spread of output responses on
 the additional observation inputs at update 250, separately for both training
 histories. Average drift and response magnitude are measured separately. The
-operator is specified for compiled GPU execution with a reused recurrent
-q-gradient and a recomputed logit gradient; full numerical audits and a separate
-FP64 cost benchmark are required. No R005 learning improvement, circuit-size
-cause, stationary fiber distribution, or GPU timing result is established.
-Its planned diagnostic does not change the R004 or R006 training trajectories.
+operator has a passing [focused GPU preflight](../results/R005_preflight_attempt05/summary.md):
+all six seed-0 checkpoints, 54 representatives, and 108 independent steps passed
+the FP64 neutrality, recurrent-state, fresh-gradient, finite-step, RNG, and
+device-transfer controls. Four of six separate original-FP32/promoted-FP64
+comparisons met the recorded display tolerance; both update-500 cases were
+outside it, with maximum absolute visible-output difference 3.86e-6. This is
+distinct from the passing within-FP64 neutrality controls.
+
+The [formal R005 cohort](../results/R005_formal_attempt01/summary.md) accounts for
+all 96 checkpoints, 6,240 representatives, and 12,480 independent steps; every
+mechanism control passed. At update 250, the mean matched weighted-minus-uniform
+directional-dispersion contrast is -8.81e-8 with reference decay (95% paired
+bootstrap interval -7.29e-7 to 5.49e-7) and -3.43e-6 without decay (-9.57e-6 to
+3.88e-7). Both fixed intervals cross zero, so this cohort does not support
+greater matched output-response spread from weighting. A reboot-interrupted
+case was recomputed only after all 94 durable predecessors passed resume
+identity checks. A separate FP64 cost benchmark is still required. No R005
+learning improvement, circuit-size cause, stationary fiber distribution, or
+GPU timing result is established. The diagnostic does not change the R004 or
+R006 training trajectories.
 
 The [R006 handoff](../experiments/R006/HANDOFF.md),
 [configuration](../configs/experiments/r006_training_and_hardening_v1.json), and

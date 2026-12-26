@@ -1,10 +1,10 @@
 # R005 — Stochastic exploration within same-function fibers
 
-Status: implementation started, 2026-09-13. The compiled neutral-move operator,
+Status: formal diagnostic completed, 2026-09-13. The compiled neutral-move operator,
 independent NumPy reference, verified R002 checkpoint adapter, canonical gate
-layout, and reused-gradient SGD step have focused unit coverage. The formal
-preflight runner, cohort, and GPU benchmark have not run. The fixed v1 protocol
-is the [handoff](HANDOFF.md) and
+layout, and reused-gradient SGD step passed the complete six-checkpoint GPU
+preflight. All 96 formal checkpoint cases and their 6,240 representatives passed;
+the GPU cost benchmark has not run. The fixed v1 protocol is the [handoff](HANDOFF.md) and
 [configuration](../../configs/experiments/r005_stochastic_neutral_exploration_v1.json).
 
 R003 established that the representative of a categorical gate mixture can
@@ -34,6 +34,14 @@ observation inputs 2 and 3, which do not enter the loss. Measure average drift
 separately: a stochastic intervention need not produce a broader distribution.
 Report updates 0 and 500, raw proposal laws, response norms, finite-step effects,
 truth-table correlators, and extraction changes as secondary diagnostics.
+
+The fixed [formal result](../../results/R005_formal_attempt01/summary.md) does
+not support greater matched directional spread from weighting at update 250.
+Mean weighted-minus-uniform DeltaV is -8.81e-8 with reference decay (95% paired
+bootstrap interval -7.29e-7 to 5.49e-7) and -3.43e-6 without decay (-9.57e-6 to
+3.88e-7); all 16 training seeds are resolved in both histories, and both
+intervals cross zero. This is a directional-spread result, not evidence about
+training improvement.
 
 Implement the operation as batched JAX array calculations within a compiled GPU
 update. Reuse the recurrent q-gradient after a neutral move and recompute its

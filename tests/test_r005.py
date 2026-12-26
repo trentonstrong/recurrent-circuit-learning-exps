@@ -26,6 +26,18 @@ from recurrent_circuit_learning.r005 import (
     paired_neutral_proposals,
     validate_config_contract,
 )
+from recurrent_circuit_learning.r005_analysis import (
+    analyze_case,
+    direction_statistics,
+    paired_bootstrap,
+    representative_geometry,
+)
+from recurrent_circuit_learning.r005_preflight import (
+    operator_transfer_trace,
+    random_draw_controls,
+    synthetic_controls,
+    validate_resume_contract,
+)
 from recurrent_circuit_learning.r005_reference import (
     paired_neutral_proposals as reference_paired_neutral_proposals,
 )
@@ -379,3 +391,140 @@ def test_reused_h_step_matches_fresh_autodiff_on_real_neutral_move(
         atol=2e-15,
         rtol=2e-12,
     )
+
+
+def test_formal_preflight_synthetic_and_random_controls() -> None:
+    synthetic = synthetic_controls()
+    assert synthetic["status"] == "passed"
+    assert all(synthetic["checks"].values())
+    document = json.loads(CONFIG_PATH.read_text())
+    randomness = random_draw_controls(document)
+    assert randomness["status"] == "passed"
+    assert randomness["schedule_independent"]
+    assert randomness["serialization_round_trip"]
+    assert randomness["logical_draws_unique"]
+
+
+def test_operator_transfer_trace_has_no_host_callback(
+    tmp_path: Path, prepared_source
+) -> None:
+    report = operator_transfer_trace(prepared_source, tmp_path / "operator_jaxpr.txt")
+    assert report["status"] == "passed"
+    assert report["forbidden_primitives_found"] == []
+    assert report["trace"]["bytes"] > 0
+
+
+def test_resume_contract_rejects_every_frozen_identity_mismatch() -> None:
+    contract = {
+        "config_sha256": "config",
+        "checkpoint_sha256": "checkpoint",
+        "wiring_sha256": "wiring",
+        "layout_sha256": "layout",
+        "case_key": [1, 2],
+        "choice_sha256": "choice",
+        "amplitude_sha256": "amplitude",
+    }
+    validate_resume_contract(contract, dict(contract))
+    for key in contract:
+        changed = dict(contract)
+        changed[key] = "changed"
+        with pytest.raises(ValueError, match=key):
+            validate_resume_contract(contract, changed)
+
+
+def test_direction_statistics_separate_spread_and_drift() -> None:
+    identity = np.array([1.0, 0.0, 0.0])
+    responses = [
+        np.array([1.0, 1.0, 0.0]),
+        np.array([1.0, -1.0, 0.0]),
+    ]
+    result = direction_statistics(responses, identity)
+    assert result["scheduled"] == 2
+    assert result["resolved"] == 2
+    assert result["trace_unbiased_covariance"] == pytest.approx(1.0)
+    assert result["mean_drift_squared"] == pytest.approx((1 / np.sqrt(2) - 1) ** 2)
+    assert result["sample_decomposition_residual"] == pytest.approx(0, abs=1e-15)
+
+
+def test_direction_statistics_retains_undefined_norms() -> None:
+    result = direction_statistics(
+        [np.array([1.0, 0.0]), np.array([0.0, 0.0])],
+        np.array([1.0, 0.0]),
+    )
+    assert result["resolved"] == 1
+    assert result["undefined_reasons"] == {"zero_norm": 1}
+    assert result["trace_unbiased_covariance"] is None
+
+
+def test_paired_bootstrap_uses_training_seed_as_the_unit() -> None:
+    rows = np.tile(np.arange(16, dtype=np.int64), (100_000, 1))
+    values = list(np.arange(16, dtype=np.float64))
+    result = paired_bootstrap(values, rows)
+    assert result["status"] == "complete_16_seed_interval"
+    assert result["mean"] == pytest.approx(7.5)
+    np.testing.assert_allclose(result["percentile_95_interval"], [7.5, 7.5])
+
+
+def test_representative_geometry_reports_all_matrix_and_walsh_coordinates() -> None:
+    p = np.full((3, 16), 1 / 16, dtype=np.float64)
+    q_response = np.arange(12, dtype=np.float64).reshape(3, 4) + 1
+    result = representative_geometry(p, q_response, p, q_response)
+    assert len(result["matrix_eigenvalues_gate_mean"]) == 4
+    assert len(result["trace_normalized_matrix_eigenvalues_gate_mean"]) == 4
+    assert len(result["walsh_moment_labels"]) == 11
+    assert len(result["walsh_moments_gate_mean"]) == 11
+    assert len(result["connected_correlator_labels"]) == 6
+    assert len(result["connected_correlators_gate_mean"]) == 6
+    assert result["probability_displacement_l2"] == 0
+    assert result["q_response_displacement_l2"] == 0
+
+
+def test_offline_case_analysis_requires_all_matched_draws(tmp_path: Path) -> None:
+    arrays = {}
+    representatives = []
+    p = np.full((3, 16), 1 / 16, dtype=np.float64)
+    q_response = np.arange(12, dtype=np.float64).reshape(3, 4) + 1
+    output = np.arange(64, dtype=np.float64).reshape(4, 4, 4) + 1
+    for arm in (
+        "identity",
+        "uniform",
+        "direction_weighted",
+        "uniform_matched",
+        "direction_weighted_matched",
+    ):
+        repetitions = [None] if arm == "identity" else list(range(16))
+        for repetition in repetitions:
+            label = arm if repetition is None else f"{arm}_rep{repetition:02d}"
+            arrays[f"{label}_p"] = p
+            arrays[f"{label}_q_response"] = q_response
+            arrays[f"{label}_output_response_shared"] = output
+            representatives.append(
+                {
+                    "arm": arm,
+                    "repetition": repetition,
+                    "status": (
+                        "failed"
+                        if arm == "uniform_matched" and repetition == 15
+                        else "passed"
+                    ),
+                }
+            )
+    artifact = tmp_path / "case.npz"
+    np.savez_compressed(artifact, **arrays)
+    result = analyze_case(
+        {
+            "artifact": {"path": str(artifact)},
+            "representatives": representatives,
+            "seed": 0,
+            "condition": "categorical_reference_decay",
+            "update": 250,
+            "status": "failed",
+            "source_artifacts_unchanged": {"checkpoint": True, "wiring": True},
+            "eligible_response_coverage": {},
+        }
+    )
+    uniform = result["arms"]["uniform_matched"]["output_additional"]
+    assert uniform["scheduled"] == 16
+    assert uniform["invalid"] == 1
+    assert uniform["trace_unbiased_covariance"] is None
+    assert result["primary_delta_v"] is None

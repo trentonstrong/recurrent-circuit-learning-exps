@@ -14,10 +14,10 @@ training-improvement result. R004's released continuation is independently
 reviewed: exact primary-probe solutions increase from 4/64 to 16/64, while
 extracted circuits generally grow and many fitted relaxations fail hardening.
 R004's implementation and result records are now committed. R005's stochastic
-neutral-move operator and verified checkpoint/SGD-step adapter are implemented
-and unit-tested, while its formal preflight runner remains pending. R006's
-continuation to 10,000 updates with frozen hardening probes is specified for
-implementation. Neither new experiment has run.
+neutral-move mechanism and complete 96-checkpoint diagnostic are implemented;
+the fixed primary contrasts do not support greater matched directional spread
+from weighting. Its cost benchmark remains pending. R006's continuation to
+10,000 updates with frozen hardening probes is specified for implementation.
 
 ## Start here
 

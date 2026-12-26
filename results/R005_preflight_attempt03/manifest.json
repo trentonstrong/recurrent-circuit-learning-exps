@@ -1,0 +1,238 @@
+{
+  "case_artifacts": [
+    {
+      "bytes": 943151,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_reference_decay_update000.npz",
+      "sha256": "f569044ee220baf41b3168e36a1ea953575d94c9e679181bacbbb1401529db88"
+    },
+    {
+      "bytes": 4632902,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_reference_decay_update250.npz",
+      "sha256": "9e286833965581500c2f87239c2e928867cbda37d613411f7a017751988eb1c4"
+    },
+    {
+      "bytes": 4903548,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_reference_decay_update500.npz",
+      "sha256": "2792db80df8aea58143d0c01154ea32d696012eccaa34235f1cf60651bcb4393"
+    },
+    {
+      "bytes": 943151,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_no_decay_update000.npz",
+      "sha256": "f569044ee220baf41b3168e36a1ea953575d94c9e679181bacbbb1401529db88"
+    },
+    {
+      "bytes": 4488683,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_no_decay_update250.npz",
+      "sha256": "04fa26391b1cedeb027c8e4302e3cb65677230984d2cfc87b0b893a9c71a9a51"
+    },
+    {
+      "bytes": 4622357,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R005_preflight_attempt03/case_seed00_categorical_no_decay_update500.npz",
+      "sha256": "1c025230e7e9870ffc2055788e01e22d3e0bad787736627146d744a796a905b3"
+    }
+  ],
+  "code": {
+    "commit": "131c5a717eeb24b64c0309bfd897720c56091a45",
+    "dirty": true,
+    "dirty_patch_sha256": "a4e87eafa19c62c6cd182b464ff82d98197b056ff91a2b1611903962306c9ef1",
+    "implementation_sources": {
+      "recurrent_circuit_learning/r005.py": {
+        "bytes": 15164,
+        "sha256": "058f61eed36fcb979b6bb79b10424b881d150bcde7ea90a3edbb94a14b393246"
+      },
+      "recurrent_circuit_learning/r005_preflight.py": {
+        "bytes": 39779,
+        "sha256": "aacc1ec63db6590cfc4c31cbc3e9c7dde3eccaaaa0e4cc0c4e10b3a6c85681d9"
+      },
+      "recurrent_circuit_learning/r005_reference.py": {
+        "bytes": 6956,
+        "sha256": "531de61176b5d24b1dfb6a3dbcd91c5578bc407678057cc1f5e002b024030010"
+      },
+      "recurrent_circuit_learning/r005_runner.py": {
+        "bytes": 13137,
+        "sha256": "4eea8308678000281695a86d6e150238974decf0bb5074e270493a93dc74658b"
+      },
+      "scripts/r005.py": {
+        "bytes": 1526,
+        "sha256": "e362fbc9be4968f9d249beaa952bb1778b0c92de920493ddced153bc979ee7fd"
+      }
+    }
+  },
+  "config_path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/configs/experiments/r005_stochastic_neutral_exploration_v1.json",
+  "config_sha256": "9a6b9c5b41c347fcdc9c92ba91ca819b91e7e08d9ff018d1d66f38ecf8953821",
+  "device_memory": {
+    "bytes_in_use": 11367424,
+    "bytes_limit": 25266487296,
+    "peak_bytes_in_use": 3380786688
+  },
+  "ended_at": "2026-09-13T18:37:44.173169+00:00",
+  "environment": {
+    "backend": "gpu",
+    "devices": [
+      "cuda:0"
+    ],
+    "gpu": "NVIDIA GeForce RTX 5090, 610.57.04, 32607 MiB, 12.0",
+    "jax": "0.10.2",
+    "jax_enable_x64": true,
+    "jax_threefry_partitionable": false,
+    "jaxlib": "0.10.2",
+    "kernel": "7.1.8-arch1-3",
+    "lock_path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/envs/jax-gpu/uv.lock",
+    "lock_sha256": "7a8e627cd9851d7426502bc3734bcedcfe48277575aec363877d4e7b717b2125",
+    "numpy": "2.4.6",
+    "optax": "0.2.8",
+    "optax_adamw_defaults": {
+      "eps": "1e-08",
+      "eps_root": "0.0",
+      "mu_dtype": "None",
+      "nesterov": "False"
+    },
+    "platform": "Linux-7.1.8-arch1-3-x86_64-with-glibc2.44",
+    "python": "3.11.6",
+    "uv": "uv 0.12.5 (210d1f678 2026-08-14 x86_64-unknown-linux-gnu)",
+    "xla_flags": " --xla_gpu_deterministic_ops=true"
+  },
+  "experiment_id": "R005",
+  "failure_reason": null,
+  "kind": "focused_preflight",
+  "logical_counts": {
+    "checkpoint_cases": 6,
+    "representatives": 54,
+    "steps": 108
+  },
+  "probe": {
+    "bytes": 18268,
+    "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R001_20260909T231016Z_seed23_jaxgpu_attempt01/fixed_evaluation_set.npz",
+    "sha256": "d49ecf23fd932fba25b1068f8c90820265a05fd90daadc372089520889090b2f"
+  },
+  "protocol_id": "r005_stochastic_neutral_exploration_v1",
+  "run_id": "R005_preflight_attempt03",
+  "schema_version": 1,
+  "source_ledger": {
+    "cases": [
+      {
+        "checkpoint": {
+          "bytes": 15235,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/checkpoint_update_000.npz",
+          "sha256": "ac1b92e5f414e15e4e431b5d9ecb73e3e397273a04b85473766b927bfa253275"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_reference_decay",
+        "update": 0,
+        "wiring": {
+          "bytes": 22012,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/final_common_circuit.npz",
+          "sha256": "c4b74c02b36dc771f40d23f685221e7cc5867c6e7f181097b189ca95126dc4ba"
+        }
+      },
+      {
+        "checkpoint": {
+          "bytes": 548119,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/checkpoint_update_250.npz",
+          "sha256": "e03cb14c2b2450800fa48fbd3a7a769b74ea7c89f85ef5a94f8cd5263d08e649"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_reference_decay",
+        "update": 250,
+        "wiring": {
+          "bytes": 22012,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/final_common_circuit.npz",
+          "sha256": "c4b74c02b36dc771f40d23f685221e7cc5867c6e7f181097b189ca95126dc4ba"
+        }
+      },
+      {
+        "checkpoint": {
+          "bytes": 563754,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/checkpoint_update_500.npz",
+          "sha256": "bcee4daf42f883535425a0cdc2b5cda741699095e94f7a83437e78fb9d3831b0"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_reference_decay",
+        "update": 500,
+        "wiring": {
+          "bytes": 22012,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_reference_decay/final_common_circuit.npz",
+          "sha256": "c4b74c02b36dc771f40d23f685221e7cc5867c6e7f181097b189ca95126dc4ba"
+        }
+      },
+      {
+        "checkpoint": {
+          "bytes": 15226,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/checkpoint_update_000.npz",
+          "sha256": "60505d28209bfce6fbc6a33a4224148d7b432690a1c12c94782a6b4372e5aa8e"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_no_decay",
+        "update": 0,
+        "wiring": {
+          "bytes": 21793,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/final_common_circuit.npz",
+          "sha256": "ab7b50285c6aa4181fc1fcf54c76a7da6e653dd021f736886f153cbafa55c43e"
+        }
+      },
+      {
+        "checkpoint": {
+          "bytes": 533563,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/checkpoint_update_250.npz",
+          "sha256": "215d53b86104fb13b2ab306cae56bb1fc766b7b8b2a120831f8c03fbd6584b5e"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_no_decay",
+        "update": 250,
+        "wiring": {
+          "bytes": 21793,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/final_common_circuit.npz",
+          "sha256": "ab7b50285c6aa4181fc1fcf54c76a7da6e653dd021f736886f153cbafa55c43e"
+        }
+      },
+      {
+        "checkpoint": {
+          "bytes": 541293,
+          "kind": "R002_training_checkpoint",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/checkpoint_update_500.npz",
+          "sha256": "89ada4bcceb14f437f2c8be6a694433a67113279fb2934c80c99d9297ff9ad66"
+        },
+        "run_id": "R002_formal_attempt01_seed00_categorical_no_decay",
+        "update": 500,
+        "wiring": {
+          "bytes": 21793,
+          "kind": "final_common_hard_circuit",
+          "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/artifacts/R002_formal_attempt01_seed00_categorical_no_decay/final_common_circuit.npz",
+          "sha256": "ab7b50285c6aa4181fc1fcf54c76a7da6e653dd021f736886f153cbafa55c43e"
+        }
+      }
+    ],
+    "checkpoint_references": 6,
+    "wiring_references": 2
+  },
+  "source_protocol": {
+    "git_blob": "02ac8b60c67c965f35b9f821387aeed6f6809a6a",
+    "inherited_files": {
+      "recurrent_circuit_learning/difflogic_ca.py": {
+        "current_git_blob": "ed772a45f458da674294df8f9682d9215c19fa18",
+        "matches_pin": true,
+        "pinned_git_blob": "ed772a45f458da674294df8f9682d9215c19fa18"
+      },
+      "recurrent_circuit_learning/r002.py": {
+        "current_git_blob": "2ff08584e89300cd6a0c96878f782480a49aba6b",
+        "matches_pin": true,
+        "pinned_git_blob": "2ff08584e89300cd6a0c96878f782480a49aba6b"
+      },
+      "recurrent_circuit_learning/r003.py": {
+        "current_git_blob": "ebd2d9f19fe3f533f54bd6d32937a589563dd6ec",
+        "matches_pin": true,
+        "pinned_git_blob": "ebd2d9f19fe3f533f54bd6d32937a589563dd6ec"
+      }
+    },
+    "path": "configs/experiments/r003_same_function_v1.json",
+    "reference_commit": "35bea6cf9a84d2ca267bd1d83d8430b81f4f7acb"
+  },
+  "started_at": "2026-09-13T18:36:22.459530+00:00",
+  "status": "passed",
+  "wall_seconds": 81.68445070902817
+}

@@ -1,0 +1,139 @@
+{
+  "config_sha256": "9a6b9c5b41c347fcdc9c92ba91ca819b91e7e08d9ff018d1d66f38ecf8953821",
+  "counts": {
+    "checkpoint_cases": 6,
+    "representatives": 54,
+    "steps": 108
+  },
+  "device_transfer_control": {
+    "forbidden_primitives_found": [],
+    "method": "jaxpr_forbidden_host_callback_scan",
+    "status": "passed",
+    "trace": {
+      "bytes": 20992,
+      "path": "/home/trent/src/github.com/trentonstrong/recurrent-circuit-learning-exps/results/R005_preflight_attempt02/operator_jaxpr.txt",
+      "sha256": "7888ca69605f4588107adb29942c694dce91037f6c0417354216c571dd4aabf6"
+    }
+  },
+  "expected_counts": {
+    "checkpoint_cases": 6,
+    "representatives": 54,
+    "steps": 108
+  },
+  "failed_cases": [],
+  "fp32_source_comparison": {
+    "case_count": 6,
+    "outside_recorded_tolerance": [
+      {
+        "condition": "categorical_reference_decay",
+        "max_abs_error": 3.855956508647118e-06,
+        "seed": 0,
+        "update": 500
+      },
+      {
+        "condition": "categorical_no_decay",
+        "max_abs_error": 1.7311670196529239e-06,
+        "seed": 0,
+        "update": 500
+      }
+    ],
+    "role": "separate_measurement_not_FP64_invariance_status_gate",
+    "within_recorded_tolerance": 4
+  },
+  "randomness_controls": {
+    "draws": [
+      {
+        "amplitude_sha256": "d8d2c32e97a2ee7b9b019ac74b04bbbf308ac4dee1514f6da46278dc5399cd02",
+        "choice_sha256": "5c73c8a3db3ea3cf3fd41011cc1401847243f65d6dfea9d7dbc592840f31d671",
+        "key": [
+          3764959169,
+          2768501861
+        ],
+        "repetition": 0,
+        "seed": 0,
+        "update": 0
+      },
+      {
+        "amplitude_sha256": "cf05f3a2a86ac82d874926fa6977aa7b59deda37f1b8b9d571b57c254096ff09",
+        "choice_sha256": "8d58876356b5564a503db7035201e4bc14743bcb1851d10a14120536cb99b1fb",
+        "key": [
+          1645528848,
+          3187165908
+        ],
+        "repetition": 1,
+        "seed": 0,
+        "update": 0
+      },
+      {
+        "amplitude_sha256": "aa13807e7d8b9edda3a118365ecd471134e5ab314827a145edb5f51160e1c92f",
+        "choice_sha256": "c303acca46955d2c3c6b46b8534412a8871367d7b7665ab9fe57222fd0aefd51",
+        "key": [
+          1256830697,
+          1813782357
+        ],
+        "repetition": 0,
+        "seed": 0,
+        "update": 250
+      },
+      {
+        "amplitude_sha256": "471f02f2651e2da4425125fca6d27bbee3335382517820c0c1da43c9ef1f2f75",
+        "choice_sha256": "6c219964c415577c942b98b0a279a0837e80da3c3505f6f2a3dc439833351e76",
+        "key": [
+          2425774876,
+          3494611935
+        ],
+        "repetition": 1,
+        "seed": 0,
+        "update": 250
+      },
+      {
+        "amplitude_sha256": "fde33fa9545f588772146784fbad6728462704c2937ed456b38d9d18d4ef0ee5",
+        "choice_sha256": "6d0bf6e210c6a07664cd63e501f5fa749128ac6774ec42e80bb772a688cfd6db",
+        "key": [
+          3607963050,
+          2602241196
+        ],
+        "repetition": 0,
+        "seed": 0,
+        "update": 500
+      },
+      {
+        "amplitude_sha256": "f78b5ac3fc71d7bb2301c6dcde158272376e4d502892a93a52c8b4e7cbbd4bce",
+        "choice_sha256": "ac8da02781a3628834ec4e9a6be8fcaf6bda020e62bc83c549c8b325cf8498cb",
+        "key": [
+          575680349,
+          786434894
+        ],
+        "repetition": 1,
+        "seed": 0,
+        "update": 500
+      }
+    ],
+    "history_not_folded_in": true,
+    "logical_draws_unique": true,
+    "schedule_independent": true,
+    "serialization_round_trip": true,
+    "status": "passed"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "synthetic_controls": {
+    "checks": {
+      "compiled_matches_numpy": true,
+      "direction_count": true,
+      "direction_norm_two": true,
+      "direction_span_rank_eleven": true,
+      "equal_norm_fixture_angle": true,
+      "gamma_zero_uniform": true,
+      "integer_kernel": true,
+      "intervention_detached": true,
+      "matched_displacement_exact": true,
+      "moves_feasible_and_neutral": true,
+      "rho_zero_exact_identity": true,
+      "score_derivative_finite_difference": true,
+      "tiny_gradient_scale_stable": true
+    },
+    "equal_norm_fixture_angle_degrees": 77.31961650818018,
+    "status": "passed"
+  }
+}

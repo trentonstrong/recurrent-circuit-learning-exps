@@ -37,6 +37,24 @@ The deterministic assets are published under the experiment-scoped
 [`experiment/R004` GitHub release](https://github.com/trentonstrong/recurrent-circuit-learning-exps/releases/tag/experiment/R004)
 and were downloaded and SHA-256 verified after publication.
 
+R005's canonical focused GPU preflight is recorded in
+[`R005_preflight_attempt05`](R005_preflight_attempt05/summary.md). All six seed-0
+checkpoint cases, 54 representatives, and 108 independent steps passed the FP64
+mechanism controls. `preflight_attempt01` is retained as superseded because it
+omitted required separate FP32-comparison and direct source-ledger records;
+`preflight_attempt02` and `preflight_attempt03` are complete passes superseded
+as canonical while the final explicit checklist records were added;
+`preflight_attempt04` is superseded because the formal runner and analyzer then
+changed the hashed implementation surface.
+
+The complete [`R005_formal_attempt01`](R005_formal_attempt01/summary.md)
+diagnostic accounts for all 96 checkpoints, 6,240 representatives, and 12,480
+steps with passing controls. A driver-update reboot interrupted the run after
+94 durable cases; the resume verified every frozen identity and artifact before
+recomputing the incomplete case and completing the cohort. Both fixed primary
+bootstrap intervals cross zero, so the result does not support greater matched
+directional spread from weighting. The separate GPU cost benchmark has not run.
+
 Create one directory per run, for example `R001_20260909_seed23_jaxgpu_attempt01`.
 Use separate identities for retries and interventions and explain their relation.
 Do not silently overwrite a failure with a successful rerun.

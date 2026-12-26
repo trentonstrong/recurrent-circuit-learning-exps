@@ -1,0 +1,459 @@
+let _where = { [34;1mlambda [39;22m; a[35m:bool[3040,1][39m b[35m:f64[3040,16][39m c[35m:f64[][39m. [34;1mlet
+    [39;22md[35m:bool[3040,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] a
+    e[35m:f64[3040,16][39m = broadcast_in_dim c
+    f[35m:f64[3040,16][39m = select_n d e b
+  [34;1min [39;22m(f,) } in
+let _where1 = { [34;1mlambda [39;22m; g[35m:bool[3040,1][39m h[35m:f64[3040,4][39m i[35m:f64[3040,4][39m. [34;1mlet
+    [39;22mj[35m:bool[3040,4][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] g
+    k[35m:f64[3040,4][39m = select_n j i h
+  [34;1min [39;22m(k,) } in
+let _where2 = { [34;1mlambda [39;22m; l[35m:bool[3040][39m m[35m:f64[3040][39m n[35m:i64[][39m. [34;1mlet
+    [39;22mo[35m:f64[][39m = convert_element_type[new_dtype=float64 weak_type=False] n
+    p[35m:f64[3040][39m = broadcast_in_dim o
+    q[35m:f64[3040][39m = select_n l p m
+  [34;1min [39;22m(q,) } in
+let _where3 = { [34;1mlambda [39;22m; r[35m:bool[3040,1][39m s[35m:f64[3040,1][39m t[35m:i64[][39m. [34;1mlet
+    [39;22mu[35m:f64[][39m = convert_element_type[new_dtype=float64 weak_type=False] t
+    v[35m:f64[3040,1][39m = broadcast_in_dim u
+    w[35m:f64[3040,1][39m = select_n r v s
+  [34;1min [39;22m(w,) } in
+let _where4 = { [34;1mlambda [39;22m; x[35m:bool[24,16][39m y[35m:f64[3040,1,16][39m z[35m:f64[][39m. [34;1mlet
+    [39;22mba[35m:bool[3040,24,16][39m = broadcast_in_dim[broadcast_dimensions=(1, 2)] x
+    bb[35m:f64[3040,24,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 1, 2)] y
+    bc[35m:f64[3040,24,16][39m = broadcast_in_dim z
+    bd[35m:f64[3040,24,16][39m = select_n ba bc bb
+  [34;1min [39;22m(bd,) } in
+let _where5 = { [34;1mlambda [39;22m; be[35m:bool[3040][39m bf[35m:i64[][39m bg[35m:i64[3040][39m. [34;1mlet
+    [39;22mbh[35m:i64[3040][39m = broadcast_in_dim bf
+    bi[35m:i64[3040][39m = select_n be bg bh
+  [34;1min [39;22m(bi,) } in
+let cumsum = { [34;1mlambda [39;22m; bj[35m:f64[3040,24][39m. [34;1mlet
+    [39;22mbk[35m:f64[3040,24][39m = cumsum[axis=1 reverse=False] bj
+  [34;1min [39;22m(bk,) } in
+let take_along_axis = { [34;1mlambda [39;22m; bl[35m:f64[3040,24][39m bm[35m:i32[3040,1][39m. [34;1mlet
+    [39;22mbn[35m:bool[3040,1][39m = lt bm 0:i32[]
+    bo[35m:i32[3040,1][39m = add bm 24:i32[]
+    bp[35m:i32[3040,1][39m = select_n bn bm bo
+    bq[35m:i32[3040,1,1][39m = reshape[
+      dimensions=None
+      new_sizes=(3040, 1, 1)
+      sharding=None
+    ] bp
+    br[35m:f64[3040,1][39m = gather[
+      dimension_numbers=GatherDimensionNumbers(offset_dims=(), collapsed_slice_dims=(1,), start_index_map=(1,), operand_batching_dims=(0,), start_indices_batching_dims=(0,))
+      fill_value=nan
+      indices_are_sorted=False
+      mode=GatherScatterMode.FILL_OR_DROP
+      slice_sizes=(1, 1)
+      unique_indices=False
+    ] bl bq
+  [34;1min [39;22m(br,) } in
+let _where6 = { [34;1mlambda [39;22m; bs[35m:bool[3040,1][39m bt[35m:f64[3040,16][39m bu[35m:f64[3040,16][39m. [34;1mlet
+    [39;22mbv[35m:bool[3040,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] bs
+    bw[35m:f64[3040,16][39m = select_n bv bu bt
+  [34;1min [39;22m(bw,) } in
+{ [34;1mlambda [39;22mbx[35m:f64[16,4][39m by[35m:f64[24,16][39m; bz[35m:f64[3040,16][39m ca[35m:f64[3040,4][39m cb[35m:bool[3040][39m
+    cc[35m:f64[3040][39m cd[35m:f64[3040][39m. [34;1mlet
+    [39;22mce[35m:f64[3040][39m = reduce_max[axes=(1,)] bz
+    cf[35m:f64[3040][39m = max -inf:f64[] ce
+    cg[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] cf
+    ch[35m:f64[3040,1][39m = stop_gradient cg
+    ci[35m:f64[3040,16][39m = sub bz ch
+    cj[35m:f64[3040,16][39m = exp ci
+    ck[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] cj
+    cl[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ck
+    cm[35m:f64[3040,16][39m = div cj cl
+    cn[35m:f64[3040,24][39m = broadcast_in_dim 0.041666666666666664:f64[]
+    co[35m:bool[3040,16][39m = is_finite cm
+    cp[35m:bool[3040,16][39m = gt cm 0.0:f64[]
+    cq[35m:bool[3040,16][39m = and co cp
+    cr[35m:bool[3040][39m = reduce_and[axes=(1,)] cq
+    cs[35m:bool[3040,4][39m = is_finite ca
+    ct[35m:bool[3040][39m = reduce_and[axes=(1,)] cs
+    cu[35m:bool[3040][39m = and cr ct
+    cv[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] cu
+    cw[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where] cv cm 0.0625:f64[]
+    cx[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] cu
+    cy[35m:f64[3040,4][39m = broadcast_in_dim 0.0:f64[]
+    cz[35m:f64[3040,4][39m = jit[name=_where jaxpr=_where1] cx ca cy
+    da[35m:f64[3040,4][39m = abs cz
+    db[35m:f64[3040][39m = reduce_max[axes=(1,)] da
+    dc[35m:bool[3040][39m = gt db 0.0:f64[]
+    dd[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] dc db 1:i64[]
+    de[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] dd
+    df[35m:f64[3040,4][39m = div cz de
+    dg[35m:f64[3040,4][39m = dot_general[
+      dimension_numbers=(([1], [0]), ([], []))
+      precision=(Precision.HIGHEST, Precision.HIGHEST)
+      preferred_element_type=float64
+    ] cw bx
+    dh[35m:f64[3040,1,4][39m = broadcast_in_dim[broadcast_dimensions=(0, 2)] dg
+    di[35m:f64[1,16,4][39m = broadcast_in_dim[broadcast_dimensions=(1, 2)] bx
+    dj[35m:f64[3040,16,4][39m = sub di dh
+    dk[35m:f64[3040,16,1][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] cw
+    dl[35m:f64[3040,16,4][39m = mul dk dj
+    dm[35m:f64[3040,4,16][39m = transpose[permutation=(0, 2, 1)] dl
+    dn[35m:f64[3040,16,4][39m = transpose[permutation=(0, 2, 1)] dm
+    do[35m:f64[3040,4,4][39m = dot_general[
+      dimension_numbers=(([2], [1]), ([0], [0]))
+      precision=(Precision.HIGHEST, Precision.HIGHEST)
+      preferred_element_type=float64
+    ] dm dn
+    dp[35m:f64[3040,4][39m = dot_general[
+      dimension_numbers=(([2], [1]), ([0], [0]))
+      preferred_element_type=float64
+    ] do df
+    dq[35m:f64[3040,4][39m = neg dp
+    dr[35m:f64[3040,4][39m = abs dq
+    ds[35m:f64[3040][39m = reduce_max[axes=(1,)] dr
+    dt[35m:bool[3040][39m = gt ds 0.0:f64[]
+    du[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] dt ds 1:i64[]
+    dv[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] du
+    dw[35m:f64[3040,4][39m = div dq dv
+    dx[35m:f64[3040,4][39m = mul dw dw
+    dy[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] dx
+    dz[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] dy
+    ea[35m:f64[3040,1][39m = sqrt dz
+    eb[35m:bool[3040,1][39m = gt ea 0.0:f64[]
+    ec[35m:f64[3040,1][39m = jit[name=_where jaxpr=_where3] eb ea 1:i64[]
+    ed[35m:f64[3040,4][39m = div dw ec
+    ee[35m:bool[3040][39m = gt ds 0.0:f64[]
+    ef[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ee
+    eg[35m:f64[3040,4][39m = broadcast_in_dim 0.0:f64[]
+    eh[35m:f64[3040,4][39m = jit[name=_where jaxpr=_where1] ef ed eg
+    ei[35m:f64[3040,16][39m = dot_general[
+      dimension_numbers=(([2], [1]), ([0], [0]))
+      preferred_element_type=float64
+    ] dj df
+    ej[35m:f64[3040,16,1][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] cw
+    ek[35m:f64[3040,16,4][39m = mul ej dj
+    el[35m:f64[3040,16,1][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] ei
+    em[35m:f64[3040,16,4][39m = mul ek el
+    en[35m:f64[3040,4,16][39m = transpose[permutation=(0, 2, 1)] em
+    eo[35m:f64[3040,4,16][39m = mul -2.0:f64[] en
+    ep[35m:f64[24,3040,4][39m = dot_general[
+      dimension_numbers=(([1], [2]), ([], []))
+      precision=(Precision.HIGHEST, Precision.HIGHEST)
+      preferred_element_type=float64
+    ] by eo
+    eq[35m:f64[3040,24,4][39m = transpose[permutation=(1, 0, 2)] ep
+    er[35m:f64[3040,24][39m = dot_general[
+      dimension_numbers=(([2], [1]), ([0], [0]))
+      preferred_element_type=float64
+    ] eq eh
+    es[35m:f64[3040,24,1][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] er
+    et[35m:f64[3040,1,4][39m = broadcast_in_dim[broadcast_dimensions=(0, 2)] eh
+    eu[35m:f64[3040,24,4][39m = mul es et
+    ev[35m:f64[3040,24,4][39m = sub eq eu
+    ew[35m:f64[3040,24,4][39m = abs ev
+    ex[35m:f64[3040][39m = reduce_max[axes=(1, 2)] ew
+    ey[35m:bool[3040][39m = gt ex 0.0:f64[]
+    ez[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] ey ex 1:i64[]
+    fa[35m:f64[3040,1,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ez
+    fb[35m:f64[3040,24,4][39m = div ev fa
+    fc[35m:f64[3040,24,4][39m = mul fb fb
+    fd[35m:f64[3040,24][39m = reduce_sum[axes=(2,) out_sharding=None] fc
+    fe[35m:f64[3040,1,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 2)] cw
+    ff[35m:bool[24,16][39m = gt by 0.0:f64[]
+    fg[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] ff fe inf:f64[]
+    fh[35m:f64[3040,24][39m = reduce_min[axes=(2,)] fg
+    fi[35m:bool[24,16][39m = lt by 0.0:f64[]
+    fj[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] fi fe inf:f64[]
+    fk[35m:f64[3040,24][39m = reduce_min[axes=(2,)] fj
+    fl[35m:f64[3040,24][39m = neg fh
+    fm[35m:f64[3040,24][39m = abs fl
+    fn[35m:f64[3040,24][39m = abs fk
+    fo[35m:f64[3040,24][39m = max fm fn
+    fp[35m:f64[3040][39m = reduce_max[axes=(1,)] fo
+    fq[35m:bool[3040][39m = gt fp 0.0:f64[]
+    fr[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] fq fp 1:i64[]
+    fs[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] fr
+    ft[35m:f64[3040,24][39m = div fl fs
+    fu[35m:f64[3040,24][39m = div fk fs
+    fv[35m:f64[3040,24][39m = mul ft ft
+    fw[35m:f64[3040,24][39m = mul ft fu
+    fx[35m:f64[3040,24][39m = add fv fw
+    fy[35m:f64[3040,24][39m = mul fu fu
+    fz[35m:f64[3040,24][39m = add fx fy
+    ga[35m:f64[3040,24][39m = mul fz fd
+    gb[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] ga
+    gc[35m:bool[3040,24][39m = is_finite ga
+    gd[35m:bool[3040][39m = reduce_and[axes=(1,)] gc
+    ge[35m:bool[3040][39m = gt gb 0.0:f64[]
+    gf[35m:bool[3040][39m = and gd ge
+    gg[35m:bool[3040][39m = gt db 0.0:f64[]
+    gh[35m:bool[3040][39m = gt ds 0.0:f64[]
+    gi[35m:bool[3040][39m = and gg gh
+    gj[35m:bool[3040][39m = not cu
+    gk[35m:bool[3040][39m = not gi
+    gl[35m:bool[3040][39m = not gf
+    gm[35m:i64[3040][39m = jit[
+      name=_where
+      jaxpr={ [34;1mlambda [39;22m; gl[35m:bool[3040][39m gn[35m:i64[][39m go[35m:i64[][39m. [34;1mlet
+          [39;22mgp[35m:i64[3040][39m = broadcast_in_dim gn
+          gq[35m:i64[3040][39m = broadcast_in_dim go
+          gm[35m:i64[3040][39m = select_n gl gq gp
+        [34;1min [39;22m(gm,) }
+    ] gl 2:i64[] 0:i64[]
+    gr[35m:i64[3040][39m = jit[name=_where jaxpr=_where5] gk 1:i64[] gm
+    gs[35m:i64[3040][39m = jit[name=_where jaxpr=_where5] gj 3:i64[] gr
+    gt[35m:bool[3040][39m = eq gs 0:i64[]
+    gu[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] gt
+    gv[35m:f64[3040,24][39m = broadcast_in_dim 0.0:f64[]
+    gw[35m:f64[3040,24][39m = jit[
+      name=_where
+      jaxpr={ [34;1mlambda [39;22m; gu[35m:bool[3040,1][39m ga[35m:f64[3040,24][39m gv[35m:f64[3040,24][39m. [34;1mlet
+          [39;22mgx[35m:bool[3040,24][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] gu
+          gw[35m:f64[3040,24][39m = select_n gx gv ga
+        [34;1min [39;22m(gw,) }
+    ] gu ga gv
+    gy[35m:i8[3040][39m = convert_element_type[new_dtype=int8 weak_type=False] gs
+    gz[35m:f64[3040,24][39m = broadcast_in_dim 0.041666666666666664:f64[]
+    ha[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] gw
+    hb[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ha
+    hc[35m:bool[3040,1][39m = gt hb 0.0:f64[]
+    hd[35m:f64[3040,1][39m = jit[name=_where jaxpr=_where3] hc hb 1:i64[]
+    he[35m:f64[3040,24][39m = div gw hd
+    hf[35m:f64[3040,24][39m = mul 0.25:f64[] gz
+    hg[35m:f64[3040,24][39m = mul 0.75:f64[] he
+    hh[35m:f64[3040,24][39m = add hf hg
+    hi[35m:bool[3040][39m = ne gy 0:i8[]
+    hj[35m:bool[3040][39m = or hi False:bool[]
+    hk[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] hj
+    hl[35m:f64[3040,24][39m = jit[
+      name=_where
+      jaxpr={ [34;1mlambda [39;22m; hk[35m:bool[3040,1][39m gz[35m:f64[3040,24][39m hh[35m:f64[3040,24][39m. [34;1mlet
+          [39;22mhm[35m:bool[3040,24][39m = broadcast_in_dim[broadcast_dimensions=(0, 1)] hk
+          hl[35m:f64[3040,24][39m = select_n hm hh gz
+        [34;1min [39;22m(hl,) }
+    ] hk gz hh
+    hn[35m:f64[3040,24][39m = jit[name=cumsum jaxpr=cumsum] cn
+    ho[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] cc
+    hp[35m:f64[3040,23][39m = slice[
+      limit_indices=(3040, 23)
+      start_indices=(0, 0)
+      strides=None
+    ] hn
+    hq[35m:bool[3040,23][39m = ge ho hp
+    hr[35m:i32[3040,23][39m = convert_element_type[new_dtype=int32 weak_type=False] hq
+    hs[35m:i64[3040,23][39m = convert_element_type[new_dtype=int64 weak_type=False] hr
+    ht[35m:i64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] hs
+    hu[35m:i32[3040][39m = convert_element_type[new_dtype=int32 weak_type=False] ht
+    hv[35m:f64[3040,24][39m = jit[name=cumsum jaxpr=cumsum] hl
+    hw[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] cc
+    hx[35m:f64[3040,23][39m = slice[
+      limit_indices=(3040, 23)
+      start_indices=(0, 0)
+      strides=None
+    ] hv
+    hy[35m:bool[3040,23][39m = ge hw hx
+    hz[35m:i32[3040,23][39m = convert_element_type[new_dtype=int32 weak_type=False] hy
+    ia[35m:i64[3040,23][39m = convert_element_type[new_dtype=int64 weak_type=False] hz
+    ib[35m:i64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] ia
+    ic[35m:i32[3040][39m = convert_element_type[new_dtype=int32 weak_type=False] ib
+    id[35m:f64[3040,1,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 2)] cm
+    ie[35m:bool[24,16][39m = gt by 0.0:f64[]
+    if[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] ie id inf:f64[]
+    ig[35m:f64[3040,24][39m = reduce_min[axes=(2,)] if
+    ih[35m:bool[24,16][39m = lt by 0.0:f64[]
+    ii[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] ih id inf:f64[]
+    ij[35m:f64[3040,24][39m = reduce_min[axes=(2,)] ii
+    ik[35m:f64[3040,24][39m = neg ig
+    il[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] hu
+    im[35m:f64[3040,1][39m = jit[name=take_along_axis jaxpr=take_along_axis] ik il
+    in[35m:f64[3040][39m = squeeze[dimensions=(1,)] im
+    io[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] hu
+    ip[35m:f64[3040,1][39m = jit[name=take_along_axis jaxpr=take_along_axis] ij io
+    iq[35m:f64[3040][39m = squeeze[dimensions=(1,)] ip
+    ir[35m:f64[3040][39m = sub iq in
+    is[35m:f64[3040][39m = mul cd ir
+    it[35m:f64[3040][39m = add in is
+    iu[35m:f64[3040][39m = mul 0.1:f64[] it
+    iv[35m:f64[3040,1,16][39m = broadcast_in_dim[broadcast_dimensions=(0, 2)] cm
+    iw[35m:bool[24,16][39m = gt by 0.0:f64[]
+    ix[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] iw iv inf:f64[]
+    iy[35m:f64[3040,24][39m = reduce_min[axes=(2,)] ix
+    iz[35m:bool[24,16][39m = lt by 0.0:f64[]
+    ja[35m:f64[3040,24,16][39m = jit[name=_where jaxpr=_where4] iz iv inf:f64[]
+    jb[35m:f64[3040,24][39m = reduce_min[axes=(2,)] ja
+    jc[35m:f64[3040,24][39m = neg iy
+    jd[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ic
+    je[35m:f64[3040,1][39m = jit[name=take_along_axis jaxpr=take_along_axis] jc jd
+    jf[35m:f64[3040][39m = squeeze[dimensions=(1,)] je
+    jg[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ic
+    jh[35m:f64[3040,1][39m = jit[name=take_along_axis jaxpr=take_along_axis] jb jg
+    ji[35m:f64[3040][39m = squeeze[dimensions=(1,)] jh
+    jj[35m:f64[3040][39m = sub ji jf
+    jk[35m:f64[3040][39m = mul cd jj
+    jl[35m:f64[3040][39m = add jf jk
+    jm[35m:f64[3040][39m = mul 0.1:f64[] jl
+    jn[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] cb iu 0:i64[]
+    jo[35m:f64[3040][39m = jit[name=_where jaxpr=_where2] cb jm 0:i64[]
+    jp[35m:f64[3040][39m = abs jn
+    jq[35m:f64[3040][39m = abs jo
+    jr[35m:f64[3040][39m = min jp jq
+    js[35m:f64[3040][39m = sign jn
+    jt[35m:f64[3040][39m = mul js jr
+    ju[35m:f64[3040][39m = sign jo
+    jv[35m:f64[3040][39m = mul ju jr
+    jw[35m:f64[3040][39m = reduce_max[axes=(1,)] bz
+    jx[35m:f64[3040][39m = max -inf:f64[] jw
+    jy[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] jx
+    jz[35m:f64[3040,1][39m = stop_gradient jy
+    ka[35m:f64[3040,16][39m = sub bz jz
+    kb[35m:f64[3040,16][39m = exp ka
+    kc[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] kb
+    kd[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] kc
+    ke[35m:f64[3040,16][39m = div kb kd
+    kf[35m:bool[3040][39m = lt hu 0:i32[]
+    kg[35m:i32[3040][39m = add hu 24:i32[]
+    kh[35m:i32[3040][39m = select_n kf hu kg
+    ki[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] kh
+    kj[35m:f64[3040,16][39m = gather[
+      dimension_numbers=GatherDimensionNumbers(offset_dims=(1,), collapsed_slice_dims=(0,), start_index_map=(0,), operand_batching_dims=(), start_indices_batching_dims=())
+      fill_value=None
+      indices_are_sorted=False
+      mode=GatherScatterMode.PROMISE_IN_BOUNDS
+      slice_sizes=(1, 16)
+      unique_indices=False
+    ] by ki
+    kk[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] jn
+    kl[35m:f64[3040,16][39m = mul kk kj
+    km[35m:f64[3040,16][39m = add ke kl
+    kn[35m:bool[3040][39m = ne jn 0.0:f64[]
+    ko[35m:bool[3040][39m = and cb kn
+    kp[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ko
+    kq[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where] kp km 0.0625:f64[]
+    kr[35m:f64[3040,16][39m = log kq
+    ks[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] bz
+    kt[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ks
+    ku[35m:f64[3040,1][39m = div kt 16.0:f64[]
+    kv[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] kr
+    kw[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] kv
+    kx[35m:f64[3040,1][39m = div kw 16.0:f64[]
+    ky[35m:f64[3040,1][39m = sub ku kx
+    kz[35m:f64[3040,16][39m = add kr ky
+    la[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ko
+    lb[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where6] la kz bz
+    lc[35m:f64[3040,16][39m = stop_gradient lb
+    ld[35m:f64[3040][39m = reduce_max[axes=(1,)] bz
+    le[35m:f64[3040][39m = max -inf:f64[] ld
+    lf[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] le
+    lg[35m:f64[3040,1][39m = stop_gradient lf
+    lh[35m:f64[3040,16][39m = sub bz lg
+    li[35m:f64[3040,16][39m = exp lh
+    lj[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] li
+    lk[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] lj
+    ll[35m:f64[3040,16][39m = div li lk
+    lm[35m:bool[3040][39m = lt ic 0:i32[]
+    ln[35m:i32[3040][39m = add ic 24:i32[]
+    lo[35m:i32[3040][39m = select_n lm ic ln
+    lp[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] lo
+    lq[35m:f64[3040,16][39m = gather[
+      dimension_numbers=GatherDimensionNumbers(offset_dims=(1,), collapsed_slice_dims=(0,), start_index_map=(0,), operand_batching_dims=(), start_indices_batching_dims=())
+      fill_value=None
+      indices_are_sorted=False
+      mode=GatherScatterMode.PROMISE_IN_BOUNDS
+      slice_sizes=(1, 16)
+      unique_indices=False
+    ] by lp
+    lr[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] jo
+    ls[35m:f64[3040,16][39m = mul lr lq
+    lt[35m:f64[3040,16][39m = add ll ls
+    lu[35m:bool[3040][39m = ne jo 0.0:f64[]
+    lv[35m:bool[3040][39m = and cb lu
+    lw[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] lv
+    lx[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where] lw lt 0.0625:f64[]
+    ly[35m:f64[3040,16][39m = log lx
+    lz[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] bz
+    ma[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] lz
+    mb[35m:f64[3040,1][39m = div ma 16.0:f64[]
+    mc[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] ly
+    md[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] mc
+    me[35m:f64[3040,1][39m = div md 16.0:f64[]
+    mf[35m:f64[3040,1][39m = sub mb me
+    mg[35m:f64[3040,16][39m = add ly mf
+    mh[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] lv
+    mi[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where6] mh mg bz
+    mj[35m:f64[3040,16][39m = stop_gradient mi
+    mk[35m:f64[3040][39m = reduce_max[axes=(1,)] bz
+    ml[35m:f64[3040][39m = max -inf:f64[] mk
+    mm[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ml
+    mn[35m:f64[3040,1][39m = stop_gradient mm
+    mo[35m:f64[3040,16][39m = sub bz mn
+    mp[35m:f64[3040,16][39m = exp mo
+    mq[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] mp
+    mr[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] mq
+    ms[35m:f64[3040,16][39m = div mp mr
+    mt[35m:bool[3040][39m = lt hu 0:i32[]
+    mu[35m:i32[3040][39m = add hu 24:i32[]
+    mv[35m:i32[3040][39m = select_n mt hu mu
+    mw[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] mv
+    mx[35m:f64[3040,16][39m = gather[
+      dimension_numbers=GatherDimensionNumbers(offset_dims=(1,), collapsed_slice_dims=(0,), start_index_map=(0,), operand_batching_dims=(), start_indices_batching_dims=())
+      fill_value=None
+      indices_are_sorted=False
+      mode=GatherScatterMode.PROMISE_IN_BOUNDS
+      slice_sizes=(1, 16)
+      unique_indices=False
+    ] by mw
+    my[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] jt
+    mz[35m:f64[3040,16][39m = mul my mx
+    na[35m:f64[3040,16][39m = add ms mz
+    nb[35m:bool[3040][39m = ne jt 0.0:f64[]
+    nc[35m:bool[3040][39m = and cb nb
+    nd[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] nc
+    ne[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where] nd na 0.0625:f64[]
+    nf[35m:f64[3040,16][39m = log ne
+    ng[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] bz
+    nh[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ng
+    ni[35m:f64[3040,1][39m = div nh 16.0:f64[]
+    nj[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] nf
+    nk[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] nj
+    nl[35m:f64[3040,1][39m = div nk 16.0:f64[]
+    nm[35m:f64[3040,1][39m = sub ni nl
+    nn[35m:f64[3040,16][39m = add nf nm
+    no[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] nc
+    np[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where6] no nn bz
+    nq[35m:f64[3040,16][39m = stop_gradient np
+    nr[35m:f64[3040][39m = reduce_max[axes=(1,)] bz
+    ns[35m:f64[3040][39m = max -inf:f64[] nr
+    nt[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] ns
+    nu[35m:f64[3040,1][39m = stop_gradient nt
+    nv[35m:f64[3040,16][39m = sub bz nu
+    nw[35m:f64[3040,16][39m = exp nv
+    nx[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] nw
+    ny[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] nx
+    nz[35m:f64[3040,16][39m = div nw ny
+    oa[35m:bool[3040][39m = lt ic 0:i32[]
+    ob[35m:i32[3040][39m = add ic 24:i32[]
+    oc[35m:i32[3040][39m = select_n oa ic ob
+    od[35m:i32[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] oc
+    oe[35m:f64[3040,16][39m = gather[
+      dimension_numbers=GatherDimensionNumbers(offset_dims=(1,), collapsed_slice_dims=(0,), start_index_map=(0,), operand_batching_dims=(), start_indices_batching_dims=())
+      fill_value=None
+      indices_are_sorted=False
+      mode=GatherScatterMode.PROMISE_IN_BOUNDS
+      slice_sizes=(1, 16)
+      unique_indices=False
+    ] by od
+    of[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] jv
+    og[35m:f64[3040,16][39m = mul of oe
+    oh[35m:f64[3040,16][39m = add nz og
+    oi[35m:bool[3040][39m = ne jv 0.0:f64[]
+    oj[35m:bool[3040][39m = and cb oi
+    ok[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] oj
+    ol[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where] ok oh 0.0625:f64[]
+    om[35m:f64[3040,16][39m = log ol
+    on[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] bz
+    oo[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] on
+    op[35m:f64[3040,1][39m = div oo 16.0:f64[]
+    oq[35m:f64[3040][39m = reduce_sum[axes=(1,) out_sharding=None] om
+    or[35m:f64[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] oq
+    os[35m:f64[3040,1][39m = div or 16.0:f64[]
+    ot[35m:f64[3040,1][39m = sub op os
+    ou[35m:f64[3040,16][39m = add om ot
+    ov[35m:bool[3040,1][39m = broadcast_in_dim[broadcast_dimensions=(0,)] oj
+    ow[35m:f64[3040,16][39m = jit[name=_where jaxpr=_where6] ov ou bz
+    ox[35m:f64[3040,16][39m = stop_gradient ow
+  [34;1min [39;22m(lc, mj, nq, ox, hu, ic, jn, jo, jt, jv, hl, gy) }
